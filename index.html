@@ -211,20 +211,129 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
+    /* Seconda composizione: pannello logo nitido e accessi raccolti a lato. */
+    body { background: #050c19; }
+    .page {
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      background: radial-gradient(ellipse at 82% 32%, #10284a 0%, transparent 52%), linear-gradient(145deg, #091527, #050c19 70%);
+    }
+    .page::before { display: none; }
+    .page::after { opacity: .5; }
+    .topbar {
+      width: min(1120px, 100%);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 20px;
+    }
+    .wordmark { font-size: 14px; letter-spacing: -.03em; text-decoration: none; color: #f5f9ff; }
+    .wordmark span { color: #68c8f2; }
+    .logo-track { width: 140px; padding: 4px 12px; }
+    #bouncing-logo {
+      display: block;
+      position: relative;
+      inset: auto;
+      width: 100%;
+      animation: float-logo 5s ease-in-out infinite;
+    }
+    @keyframes float-logo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    .hero {
+      width: min(1120px, 100%);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 92px);
+      align-content: center;
+      align-items: center;
+      padding-block: 28px 48px;
+    }
+    .logo-frame {
+      position: relative;
+      width: 100%;
+      padding: 6px;
+      border: 1px solid rgba(167,210,255,.24);
+      border-radius: 32px;
+      background: linear-gradient(140deg, rgba(188,224,255,.24), rgba(92,146,213,.04));
+      -webkit-mask-image: none;
+      mask-image: none;
+      filter: none;
+      box-shadow: 0 28px 80px rgba(0,0,0,.3), 0 0 70px rgba(44,125,219,.09);
+    }
+    .logo-main { border-radius: 26px; }
+    .intro { width: 100%; animation: arrive .8s .12s both; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #85cdec; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 23px; height: 1px; background: currentColor; }
+    h1 { margin: 0; font-size: clamp(34px, 4.3vw, 58px); font-weight: 550; line-height: 1.08; letter-spacing: -.055em; }
+    h1 span { color: #88cfff; }
+    .description { max-width: 340px; color: #a2b4cc; font-size: 15px; line-height: 1.7; margin: 22px 0 28px; }
+    .login-button { display: inline-flex; justify-content: space-between; align-items: center; gap: 32px; padding: 16px 22px; border: 1px solid #91ddff; border-radius: 12px; background: #b5e5ff; color: #07162c; font-size: 14px; font-weight: 650; text-decoration: none; transition: transform .2s, background .2s; }
+    .login-button:hover { background: #d3f0ff; transform: translateY(-2px); }
+    .login-button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+    .download-label { margin: 30px 0 12px; color: #8195b0; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .stores { justify-content: flex-start; gap: 12px; padding: 0; }
+    .store-link { flex: 0 0 auto; }
+    .store-link img { display: block; width: auto; height: 44px; max-width: 100%; }
+    footer { width: min(1120px, 100%); margin-inline: auto; padding-block: 18px 0; border-color: rgba(181,211,255,.1); font-size: 12px; }
+    @media (max-width: 760px) {
+      .page { padding-inline: 22px; gap: 12px; }
+      .topbar { min-height: 48px; }
+      .logo-track { width: 110px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-block: 14px 28px; }
+      .logo-frame { width: min(100%, 500px); border-radius: 26px; }
+      .logo-main { border-radius: 20px; }
+      .intro { text-align: center; }
+      .eyebrow, .stores { justify-content: center; }
+      .eyebrow { margin-bottom: 14px; }
+      h1 { font-size: clamp(32px, 8vw, 46px); }
+      .description { margin: 16px auto 22px; }
+      .download-label { margin-top: 24px; }
+    }
+    @media (orientation: landscape) and (max-height: 560px) {
+      .page { gap: 8px; padding-top: max(10px, env(safe-area-inset-top)); }
+      .topbar { min-height: 36px; }
+      .logo-track { width: 92px; }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; padding-block: 12px 20px; }
+      .logo-frame { width: min(100%, 330px); }
+      .intro { text-align: left; }
+      h1 { font-size: clamp(27px, 4vw, 42px); }
+      .eyebrow { justify-content: flex-start; margin-bottom: 10px; }
+      .description { margin: 12px 0 16px; font-size: 13px; }
+      .login-button { padding: 12px 18px; }
+      .download-label { margin: 18px 0 10px; }
+      .stores { justify-content: flex-start; gap: 8px; }
+      .store-link img { width: auto; height: 36px; }
+      footer { padding-top: 10px; }
+    }
+    @media (max-width: 360px) {
+      .page { padding-inline: 16px; }
+      .store-link img { height: 37px; }
+    }
   </style>
 </head>
 <body>
   <main class="page">
-    <a id="bouncing-logo" href="https://app.condominioeasy.it/login" aria-label="Accedi ad AmministraBot">
+    <header class="topbar">
+      <a class="wordmark" href="/">condominio<span>easy</span></a>
+      <div class="logo-track">
+    <a id="bouncing-logo" data-login href="https://app.condominioeasy.it/login" aria-label="Accedi ad AmministraBot">
       <img src="/FullLogo_Transparent.png" alt="AmministraBot">
     </a>
+      </div>
+    </header>
 
     <section class="hero" aria-label="AmministraBot">
       <div class="logo-frame">
         <img class="logo-main" src="/Logo.png" alt="AmministraBot, Condominio Easy">
       </div>
-    </section>
-
+      <div class="intro">
+        <p class="eyebrow">AmministraBot</p>
+        <h1>Il tuo condominio.<br><span>A portata di mano.</span></h1>
+        <p class="description">Accedi al gestionale dal browser o porta AmministraBot sempre con te, sul tuo smartphone.</p>
+        <a class="login-button" data-login href="https://app.condominioeasy.it/login">Accedi al gestionale <span aria-hidden="true">↗</span></a>
+        <p class="download-label">Disponibile anche su</p>
     <nav class="stores" aria-label="Scarica l'app">
       <a class="store-link" href="https://apps.apple.com/it/app/amministrabot/id6779252185" target="_blank" rel="noopener noreferrer" aria-label="Scarica AmministraBot dall'App Store">
         <img src="/AppStoreOfficial.svg" alt="Disponibile su App Store">
@@ -233,6 +342,8 @@
         <img src="/PlayStoreOfficial.svg" alt="Disponibile su Google Play">
       </a>
     </nav>
+      </div>
+    </section>
 
     <footer>
       <span class="studio-credit">Developed by Matteo Marangotto</span>
@@ -248,11 +359,13 @@
     const loginLink = document.getElementById('bouncing-logo');
     const ripple = document.getElementById('ripple-overlay');
 
-    loginLink.addEventListener('click', (event) => {
+    document.querySelectorAll('[data-login]').forEach((link) => link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
       ripple.classList.add('active');
-      window.setTimeout(() => { window.location.assign(loginLink.href); }, 520);
-    });
+      window.setTimeout(() => { window.location.assign(link.href); }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 520);
+    }));
+    window.addEventListener('pageshow', () => ripple.classList.remove('active'));
   </script>
 </body>
 </html>
