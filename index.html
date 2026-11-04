@@ -1,424 +1,258 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>condominioeasy.it</title>
-
-<link rel="icon" type="image/png" href="/Logo.png">
-
-<meta property="og:title" content="AmministraBot - Condominio Easy">
-<meta property="og:description" content="App per Gestioni Condominiali">
-<meta property="og:image" content="https://condominioeasy.it/Logo.png">
-<meta property="og:url" content="https://condominioeasy.it/">
-<meta property="og:type" content="website">
-
-<style>
-
-html,body{
-    height:100%;
-    margin:0;
-    overflow:hidden;
-    background:#0f172a;
-    color:#fff;
-    font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;
-}
-
-body{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-direction:column;
-}
-
-/* LOGO CENTRALE */
-
-.logo-main{
-
-    max-width:500px;
-    width:60%;
-    height:auto;
-
-    filter:drop-shadow(
-        0 6px 18px rgba(0,0,0,.25)
-    );
-
-    pointer-events:none;
-    transition:opacity .4s;
-    z-index:10;
-
-    /* sfumatura rettangolare morbida */
-
-    -webkit-mask-image:
-    radial-gradient(
-        ellipse 90% 90% at center,
-        rgba(0,0,0,1) 30%,
-        rgba(0,0,0,.95) 50%,
-        rgba(0,0,0,.85) 65%,
-        rgba(0,0,0,.6) 78%,
-        rgba(0,0,0,.35) 88%,
-        transparent 100%
-    );
-
-    mask-image:
-    radial-gradient(
-        ellipse 90% 90% at center,
-        rgba(0,0,0,1) 30%,
-        rgba(0,0,0,.95) 50%,
-        rgba(0,0,0,.85) 65%,
-        rgba(0,0,0,.6) 78%,
-        rgba(0,0,0,.35) 88%,
-        transparent 100%
-    );
-
-    border-radius:50px;
-}
-
-/* LOGO RIMBALZANTE */
-
-#bouncing-logo{
-
-    position:fixed;
-    top:0;
-    left:0;
-
-    width:180px;
-    height:auto;
-
-    z-index:100;
-    cursor:pointer;
-
-    animation:
-    bounceX 20s linear infinite alternate,
-    bounceY 13s linear infinite alternate;
-
-    transition:
-    transform .2s ease,
-    filter .2s ease;
-}
-
-#bouncing-logo:hover img{
-
-    filter:
-    drop-shadow(
-    0 0 20px rgba(255,255,255,.4)
-    );
-
-    transform:scale(1.05);
-}
-
-#bouncing-logo img{
-
-    width:100%;
-    height:auto;
-}
-
-@keyframes bounceX{
-
-from{left:0;}
-to{left:calc(100vw - 180px);}
-
-}
-
-@keyframes bounceY{
-
-from{top:0;}
-to{top:calc(100vh - 120px);}
-
-}
-
-/* RIPPLE */
-
-#ripple-overlay{
-
-    position:fixed;
-    border-radius:50%;
-
-    background:#1e293b;
-
-    transform:scale(0);
-
-    transition:
-    transform .6s cubic-bezier(
-    0.4,0,0.2,1
-    );
-
-    pointer-events:none;
-    z-index:9999;
-}
-
-/* FOOTER */
-
-.footer-wrapper{
-
-    position:fixed;
-    bottom:18px;
-
-    display:flex;
-    flex-direction:column;
-
-    align-items:center;
-
-    gap:12px;
-
-    z-index:10;
-}
-
-.appstore-link img{
-
-    width:180px;
-    height:auto;
-
-    display:block;
-
-    transition:
-    transform .25s ease,
-    opacity .25s ease;
-}
-
-.appstore-link:hover img{
-
-    transform:scale(1.04);
-    opacity:.9;
-}
-
-.footer{
-
-    font-size:13px;
-    opacity:.75;
-
-    letter-spacing:.3px;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    gap:8px;
-}
-
-.linkedin-link{
-
-    color:#fff;
-    display:flex;
-    align-items:center;
-
-    transition:opacity .2s;
-}
-
-.linkedin-link:hover{
-
-    opacity:1;
-
-    filter:
-    drop-shadow(
-    0 0 5px rgba(255,255,255,.5)
-    );
-}
-
-/* TELEFONI NORMALI */
-
-@media (max-width:600px){
-
-    .logo-main{
-        width:85%;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07142d">
+  <title>Condominio Easy</title>
+
+  <link rel="icon" type="image/png" href="/Logo.png">
+  <meta property="og:title" content="AmministraBot - Condominio Easy">
+  <meta property="og:description" content="App per gestioni condominiali">
+  <meta property="og:image" content="https://condominioeasy.it/Logo.png">
+  <meta property="og:url" content="https://condominioeasy.it/">
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --ink: #f5f9ff;
+      --muted: #a9bbd7;
+      --night: #07142d;
+      --night-deep: #030a1a;
+      --line: rgba(181, 211, 255, .16);
+      --glow: #2b8cff;
     }
 
-    .appstore-link img{
-        width:150px;
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; margin: 0; }
+
+    body {
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: var(--night-deep);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
     }
 
-    #bouncing-logo{
-
-        width:130px;
-
-        animation-duration:
-        15s,9s;
+    .page {
+      isolation: isolate;
+      position: relative;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto auto;
+      min-height: 100svh;
+      padding: max(22px, env(safe-area-inset-top)) clamp(20px, 5vw, 72px) max(20px, env(safe-area-inset-bottom));
+      overflow: hidden;
     }
 
-    @keyframes bounceX{
-
-        from{left:0;}
-        to{left:calc(
-            100vw - 130px
-        );}
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(2px);
     }
 
-    @keyframes bounceY{
-
-        from{top:0;}
-        to{top:calc(
-            100vh - 100px
-        );}
-    }
-}
-
-/* TABLET/TELEFONI ORIZZONTALI */
-
-@media (orientation:landscape)
-and (max-height:550px){
-
-    .footer-wrapper{
-
-        bottom:5px;
-        gap:4px;
+    .page::before {
+      width: min(78vw, 900px);
+      aspect-ratio: 1;
+      top: -38%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(32, 124, 255, .22), rgba(20, 93, 205, .08) 43%, transparent 70%);
+      animation: breathe 10s ease-in-out infinite alternate;
     }
 
-    .appstore-link img{
-
-        width:115px;
+    .page::after {
+      width: 48vw;
+      aspect-ratio: 1;
+      right: -17vw;
+      bottom: -22vw;
+      background: radial-gradient(circle, rgba(66, 166, 255, .10), transparent 67%);
     }
 
-    .footer{
-
-        font-size:10px;
+    .hero {
+      display: grid;
+      place-items: center;
+      min-height: 0;
+      padding: clamp(8px, 2vh, 26px) 0;
     }
 
-    .logo-main{
-
-        width:50%;
-        max-height:65vh;
+    /* Mantiene la sfumatura come un rettangolo dagli angoli arrotondati,
+       non come un cerchio. La maschera svanisce gradualmente solo ai bordi. */
+    .logo-frame {
+      width: min(72vw, 620px);
+      border-radius: clamp(26px, 5vw, 58px);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 4%, #000 13%, #000 87%, rgba(0,0,0,.12) 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.12) 5%, #000 15%, #000 85%, rgba(0,0,0,.12) 95%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 4%, #000 13%, #000 87%, rgba(0,0,0,.12) 96%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.12) 5%, #000 15%, #000 85%, rgba(0,0,0,.12) 95%, transparent 100%);
+      mask-composite: intersect;
+      filter: drop-shadow(0 18px 46px rgba(0, 12, 42, .52)) drop-shadow(0 0 28px rgba(41, 137, 255, .12));
+      animation: arrive .8s cubic-bezier(.2,.8,.2,1) both;
     }
-}
 
-</style>
+    .logo-main {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: inherit;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .stores {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2vw, 16px);
+      padding: 8px 0 clamp(18px, 3vh, 32px);
+    }
+
+    .store-link {
+      display: block;
+      line-height: 0;
+      border-radius: 10px;
+      transition: transform .2s ease, filter .2s ease;
+    }
+
+    .store-link:hover { transform: translateY(-3px); filter: drop-shadow(0 8px 14px rgba(0,0,0,.36)); }
+    .store-link:focus-visible, .linkedin-link:focus-visible { outline: 2px solid #8dcbff; outline-offset: 5px; }
+    .store-link img { width: clamp(126px, 20vw, 158px); height: auto; }
+
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: clamp(11px, 1.6vw, 13px);
+    }
+
+    .studio-credit { letter-spacing: .01em; }
+    .linkedin-link {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .linkedin-link:hover { color: #fff; }
+    .linkedin-link svg { width: 100%; height: 100%; fill: currentColor; }
+
+    /* Il logo in movimento resta sopra la pagina; è volutamente piccolo e
+       indipendente dalla griglia, quindi non può comprimere badge e footer. */
+    #bouncing-logo {
+      position: fixed;
+      z-index: 10;
+      top: max(10px, env(safe-area-inset-top));
+      left: 10px;
+      width: clamp(94px, 13vw, 180px);
+      cursor: pointer;
+      animation: bounce-x 21s linear infinite alternate, bounce-y 14s linear infinite alternate;
+      transition: filter .2s ease;
+    }
+    #bouncing-logo img { display: block; width: 100%; height: auto; }
+    #bouncing-logo:hover { filter: drop-shadow(0 0 16px rgba(162, 211, 255, .64)); }
+
+    #ripple-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      opacity: 0;
+      background: rgba(3, 10, 26, 0);
+      transition: opacity .55s ease, background .55s ease;
+    }
+    #ripple-overlay.active { opacity: 1; background: rgba(3, 10, 26, .88); }
+    #ripple-overlay::before {
+      content: "";
+      width: 28px;
+      aspect-ratio: 1;
+      border: 2px solid rgba(175, 222, 255, .9);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(59, 153, 255, .42);
+    }
+    #ripple-overlay.active::before { animation: ripple .72s ease-out both; }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+    @keyframes breathe { from { opacity: .7; transform: translateX(-50%) scale(.94); } to { opacity: 1; transform: translateX(-50%) scale(1.06); } }
+    @keyframes bounce-x { from { left: 10px; } to { left: calc(100vw - clamp(94px, 13vw, 180px) - 10px); } }
+    @keyframes bounce-y { from { top: max(10px, env(safe-area-inset-top)); } to { top: calc(100svh - clamp(62px, 8.7vw, 120px) - max(10px, env(safe-area-inset-bottom))); } }
+    @keyframes ripple { from { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(59,153,255,.42); } to { transform: scale(48); opacity: 0; box-shadow: 0 0 0 28px rgba(59,153,255,0); } }
+
+    /* Portrait: il logo resta volutamente generoso, anche su telefoni piccoli. */
+    @media (max-width: 600px) and (orientation: portrait) {
+      .page { padding-inline: 18px; }
+      .logo-frame { width: min(92vw, 500px); }
+      .stores { padding-bottom: 20px; }
+    }
+
+    /* Landscape: la pagina non usa posizionamenti fissi per contenuto/badge/footer.
+       Riduce gli spazi e passa i badge su un'unica riga compatta. */
+    @media (orientation: landscape) and (max-height: 560px) {
+      .page { grid-template-rows: minmax(0, 1fr) auto auto; padding-block: 10px max(10px, env(safe-area-inset-bottom)); }
+      .hero { padding: 4px 0; }
+      .logo-frame { width: min(48vw, 390px); }
+      .stores { gap: 9px; padding: 4px 0 9px; }
+      .store-link img { width: clamp(105px, 17vw, 136px); }
+      footer { padding-top: 8px; }
+      #bouncing-logo { width: clamp(74px, 10vw, 112px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <main class="page">
+    <a id="bouncing-logo" href="https://app.condominioeasy.it/login" aria-label="Accedi ad AmministraBot">
+      <img src="/FullLogo_Transparent.png" alt="AmministraBot">
+    </a>
 
-<div id="ripple-overlay"></div>
+    <section class="hero" aria-label="AmministraBot">
+      <div class="logo-frame">
+        <img class="logo-main" src="/Logo.png" alt="AmministraBot, Condominio Easy">
+      </div>
+    </section>
 
-<div id="bouncing-logo"
-onclick="smoothRedirect(event)">
+    <nav class="stores" aria-label="Scarica l'app">
+      <a class="store-link" href="https://apps.apple.com/it/app/amministrabot/id6779252185" target="_blank" rel="noopener noreferrer" aria-label="Scarica AmministraBot dall'App Store">
+        <img src="/AppStoreOfficial.svg" alt="Disponibile su App Store">
+      </a>
+      <a class="store-link" href="https://play.google.com/store/apps/details?id=it.condominioeasy.app" target="_blank" rel="noopener noreferrer" aria-label="Scarica AmministraBot da Google Play">
+        <img src="/PlayStoreOfficial.svg" alt="Disponibile su Google Play">
+      </a>
+    </nav>
 
-<img src="/FullLogo_Transparent.png"
-alt="Accedi al Software">
+    <footer>
+      <span class="studio-credit">Developed by Matteo Marangotto</span>
+      <a class="linkedin-link" href="https://www.linkedin.com/in/matteo-mara/" target="_blank" rel="noopener noreferrer" aria-label="Profilo LinkedIn di Matteo Marangotto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.98h3.42v1.57h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.29zM5.32 7.41a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.04H3.54V8.98H7.1v11.47zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+      </a>
+    </footer>
+  </main>
 
-</div>
+  <div id="ripple-overlay" aria-hidden="true"></div>
 
-<img
-src="/Logo.png"
-alt="Logo"
-class="logo-main"
-id="mainLogo">
+  <script>
+    const loginLink = document.getElementById('bouncing-logo');
+    const ripple = document.getElementById('ripple-overlay');
 
-<div class="footer-wrapper">
-
-<a
-href="https://apps.apple.com/it/app/amministrabot/id6779252185"
-target="_blank"
-rel="noopener noreferrer"
-class="appstore-link">
-
-<img
-src="/AppStore.jpg"
-alt="Scarica AmministraBot su App Store">
-
-</a>
-
-<div class="footer">
-
-Developed by Matteo Marangotto
-
-<a
-href="https://www.linkedin.com/in/matteo-mara/"
-target="_blank"
-rel="noopener noreferrer"
-class="linkedin-link">
-
-<svg xmlns="http://www.w3.org/2000/svg"
-width="16"
-height="16"
-fill="currentColor"
-viewBox="0 0 16 16">
-
-<path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.54 5.54 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/>
-
-</svg>
-
-</a>
-
-</div>
-</div>
-
-<script>
-
-let isTransitioning=false;
-
-function smoothRedirect(e){
-
-if(isTransitioning)return;
-
-isTransitioning=true;
-
-const container=
-document.getElementById(
-'bouncing-logo'
-);
-
-const ripple=
-document.getElementById(
-'ripple-overlay'
-);
-
-const rect=
-container.getBoundingClientRect();
-
-container.style.animation='none';
-
-container.style.left=
-rect.left+'px';
-
-container.style.top=
-rect.top+'px';
-
-const clickX=e.clientX;
-const clickY=e.clientY;
-
-const w=window.innerWidth;
-const h=window.innerHeight;
-
-const maxDist=Math.hypot(
-
-Math.max(clickX,w-clickX),
-Math.max(clickY,h-clickY)
-
-);
-
-ripple.style.width=
-(maxDist*2)+'px';
-
-ripple.style.height=
-(maxDist*2)+'px';
-
-ripple.style.left=
-(clickX-maxDist)+'px';
-
-ripple.style.top=
-(clickY-maxDist)+'px';
-
-document
-.getElementById(
-'mainLogo'
-)
-.style.opacity='0';
-
-requestAnimationFrame(()=>{
-
-ripple.style.transform='scale(1)';
-
-});
-
-setTimeout(()=>{
-
-window.location.href=
-"https://app.condominioeasy.it/login";
-
-},600);
-
-}
-
-</script>
-
+    loginLink.addEventListener('click', (event) => {
+      event.preventDefault();
+      ripple.classList.add('active');
+      window.setTimeout(() => { window.location.assign(loginLink.href); }, 520);
+    });
+  </script>
 </body>
 </html>
