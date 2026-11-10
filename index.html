@@ -265,7 +265,8 @@
     .logo-main { border-radius: 26px; }
     .intro { width: 100%; animation: arrive .8s .12s both; }
     .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #85cdec; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
-    .eyebrow::before { content: ''; width: 23px; height: 1px; background: currentColor; }
+    .eyebrow::before,
+    .eyebrow::after { content: ''; width: 23px; height: 1px; flex-shrink: 0; background: currentColor; }
     h1 { margin: 0; font-size: clamp(34px, 4.3vw, 58px); font-weight: 550; line-height: 1.08; letter-spacing: -.055em; }
     h1 span { color: #88cfff; }
     .description { max-width: 340px; color: #a2b4cc; font-size: 15px; line-height: 1.7; margin: 22px 0 28px; }
